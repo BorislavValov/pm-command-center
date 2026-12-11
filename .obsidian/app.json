@@ -1,0 +1,7 @@
+{
+  "newLinkFormat": "relative",
+  "promptDelete": false,
+  "attachmentFolderPath": "/Attachments",
+  "openBehavior": "daily",
+  "showUnsupportedFiles": true
+}

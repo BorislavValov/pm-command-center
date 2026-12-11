@@ -1,0 +1,13 @@
+/* Force neutral text colors in Reading View so copy-paste into
+   Outlook/email doesn't carry over the Obsidian theme accent. */
+.markdown-reading-view strong,
+.markdown-reading-view b,
+.markdown-reading-view h1,
+.markdown-reading-view h2,
+.markdown-reading-view h3,
+.markdown-reading-view h4,
+.markdown-reading-view h5,
+.markdown-reading-view h6,
+.markdown-reading-view a {
+  color: inherit !important;
+}

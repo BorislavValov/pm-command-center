@@ -1,0 +1,396 @@
+{
+  "version": "1.9.6",
+  "data": {
+    "boardConfigs": [
+      {
+        "columns": [
+          {
+            "id": 663293040,
+            "colType": "dated",
+            "active": true,
+            "collapsed": false,
+            "name": "Overdue",
+            "index": 1,
+            "datedBasedColumn": {
+              "dateType": "due",
+              "from": -300,
+              "to": -1
+            }
+          },
+          {
+            "id": 196030463,
+            "colType": "dated",
+            "active": true,
+            "collapsed": false,
+            "name": "Today",
+            "index": 2,
+            "datedBasedColumn": {
+              "dateType": "due",
+              "from": 0,
+              "to": 0
+            }
+          },
+          {
+            "id": 2712617477,
+            "colType": "dated",
+            "active": true,
+            "collapsed": false,
+            "name": "This Week",
+            "index": 3,
+            "datedBasedColumn": {
+              "dateType": "due",
+              "from": 1,
+              "to": 5
+            }
+          },
+          {
+            "id": 2195878690,
+            "colType": "dated",
+            "active": true,
+            "collapsed": false,
+            "name": "Next Week",
+            "index": 4,
+            "datedBasedColumn": {
+              "dateType": "due",
+              "from": 6,
+              "to": 12
+            }
+          },
+          {
+            "id": 1195878691,
+            "colType": "dated",
+            "active": true,
+            "collapsed": false,
+            "name": "Later",
+            "index": 5,
+            "datedBasedColumn": {
+              "dateType": "due",
+              "from": 13,
+              "to": 300
+            }
+          },
+          {
+            "id": 2494938461,
+            "colType": "undated",
+            "active": true,
+            "collapsed": false,
+            "name": "No Due Date",
+            "index": 6,
+            "datedBasedColumn": {
+              "dateType": "due",
+              "from": 0,
+              "to": 0
+            }
+          },
+          {
+            "id": 1082335018,
+            "colType": "completed",
+            "active": true,
+            "collapsed": true,
+            "limit": 10,
+            "name": "Completed",
+            "index": 7
+          }
+        ],
+        "name": "Timeline",
+        "index": 0,
+        "showColumnTags": false,
+        "showFilteredTags": true,
+        "hideEmptyColumns": false,
+        "boardFilter": {
+          "rootCondition": "any",
+          "filterGroups": [
+            {
+              "id": "id-1772490277881-1378283438",
+              "groupCondition": "all",
+              "filters": [
+                {
+                  "id": "id-1772490277882-1843075422",
+                  "property": "tags",
+                  "condition": "doesNotContain",
+                  "value": "#goal"
+                }
+              ]
+            }
+          ]
+        },
+        "swimlanes": {
+          "enabled": false,
+          "hideEmptySwimlanes": false,
+          "property": "tags",
+          "sortCriteria": "asc",
+          "minimized": [],
+          "maxHeight": "300px",
+          "verticalHeaderUI": false
+        },
+        "taskCount": {
+          "pending": 0,
+          "completed": 0
+        }
+      },
+      {
+        "columns": [
+          {
+            "id": 562862818,
+            "colType": "namedTag",
+            "active": true,
+            "collapsed": false,
+            "name": "Action Items",
+            "index": 1,
+            "coltag": "action-item"
+          },
+          {
+            "id": 1230819165,
+            "colType": "namedTag",
+            "active": true,
+            "collapsed": false,
+            "name": "Waiting On",
+            "index": 2,
+            "coltag": "waiting-on"
+          },
+          {
+            "id": 1588438773,
+            "index": 3,
+            "colType": "namedTag",
+            "active": true,
+            "collapsed": false,
+            "name": "Goals",
+            "coltag": "#goal"
+          },
+          {
+            "id": 3807338217,
+            "colType": "untagged",
+            "active": true,
+            "collapsed": false,
+            "name": "Other Tasks",
+            "index": 4
+          },
+          {
+            "id": 1106634514,
+            "colType": "completed",
+            "active": true,
+            "collapsed": true,
+            "index": 5,
+            "limit": 10,
+            "name": "Completed"
+          }
+        ],
+        "name": "Action vs Waiting vs Goals",
+        "index": 1,
+        "showColumnTags": false,
+        "showFilteredTags": true,
+        "hideEmptyColumns": false,
+        "boardFilter": {
+          "rootCondition": "any",
+          "filterGroups": []
+        },
+        "swimlanes": {
+          "enabled": false,
+          "hideEmptySwimlanes": false,
+          "property": "tags",
+          "sortCriteria": "asc",
+          "minimized": [],
+          "maxHeight": "300px",
+          "verticalHeaderUI": false
+        },
+        "taskCount": {
+          "pending": 0,
+          "completed": 0
+        }
+      }
+    ],
+    "globalSettings": {
+      "lang": "en",
+      "openOnStartup": false,
+      "scanFilters": {
+        "files": {
+          "polarity": 2,
+          "values": [
+            "CLAUDE.md",
+            "AGENTS.md",
+            "GEMINI.md",
+            "README.md",
+            "Writing-Style.md"
+          ]
+        },
+        "folders": {
+          "polarity": 2,
+          "values": [
+            "Templates"
+          ]
+        },
+        "frontmatter": {
+          "polarity": 3,
+          "values": []
+        },
+        "tags": {
+          "polarity": 3,
+          "values": []
+        }
+      },
+      "firstDayOfWeek": "Mon",
+      "showTaskWithoutMetadata": true,
+      "ignoreFileNameDates": false,
+      "taskPropertyFormat": "2",
+      "dateFormat": "yyyy-MM-dd",
+      "dateTimeFormat": "yyyy-MM-dd'T'HH:mm:ss",
+      "dailyNotesPluginComp": false,
+      "defaultStartTime": "",
+      "taskCompletionInLocalTime": true,
+      "taskCompletionShowUtcOffset": false,
+      "autoAddUniversalDate": false,
+      "autoAddCreatedDate": false,
+      "autoAddCompletedDate": false,
+      "autoAddCancelledDate": false,
+      "showModifiedFilesNotice": true,
+      "scanMode": "automatic",
+      "columnWidth": "310px",
+      "visiblePropertiesList": [
+        "checkbox",
+        "title",
+        "tags",
+        "priority",
+        "dueDate",
+        "completionDate",
+        "filePath"
+      ],
+      "taskCardStyle": "emoji",
+      "showVerticalScroll": true,
+      "tagColors": [
+        {
+          "name": "action-item",
+          "color": "rgba(59, 130, 246, 0.55)",
+          "priority": 1
+        },
+        {
+          "name": "blocker",
+          "color": "rgba(239, 68, 68, 0.55)",
+          "priority": 1
+        },
+        {
+          "name": "waiting-on",
+          "color": "rgba(245, 158, 11, 0.55)",
+          "priority": 2
+        },
+        {
+          "name": "decision",
+          "color": "rgba(16, 185, 129, 0.45)",
+          "priority": 3
+        }
+      ],
+      "editButtonAction": "popUp",
+      "doubleClickCardToEdit": "none",
+      "universalDate": "due",
+      "tagColorsType": "text",
+      "customStatuses": [
+        {
+          "symbol": " ",
+          "name": "Todo",
+          "nextStatusSymbol": "x",
+          "availableAsCommand": false,
+          "type": "TODO"
+        },
+        {
+          "symbol": "x",
+          "name": "Done",
+          "nextStatusSymbol": " ",
+          "availableAsCommand": true,
+          "type": "DONE"
+        },
+        {
+          "symbol": "X",
+          "name": "Completed",
+          "nextStatusSymbol": " ",
+          "availableAsCommand": true,
+          "type": "DONE"
+        }
+      ],
+      "compatiblePlugins": {
+        "dailyNotesPlugin": false,
+        "dayPlannerPlugin": false,
+        "tasksPlugin": true,
+        "reminderPlugin": false,
+        "quickAddPlugin": false
+      },
+      "taskNoteIdentifierTag": "taskNote",
+      "preDefinedNote": "",
+      "archivedTasksFilePath": "",
+      "taskNoteDefaultLocation": "",
+      "archivedTBNotesFolderPath": "",
+      "quickAddPluginDefaultChoice": "",
+      "frontmatterFormatting": [
+        {
+          "index": 0,
+          "property": "Title",
+          "key": "title",
+          "taskItemKey": "title"
+        },
+        {
+          "index": 1,
+          "property": "Status",
+          "key": "status",
+          "taskItemKey": "status"
+        },
+        {
+          "index": 2,
+          "property": "Priority",
+          "key": "priority",
+          "taskItemKey": "priority"
+        },
+        {
+          "index": 3,
+          "property": "Tags",
+          "key": "tags",
+          "taskItemKey": "tags"
+        },
+        {
+          "index": 4,
+          "property": "Due date",
+          "key": "due-date",
+          "taskItemKey": "due"
+        },
+        {
+          "index": 5,
+          "property": "Completed date",
+          "key": "completed-date",
+          "taskItemKey": "completionDate"
+        }
+      ],
+      "showFrontmatterTagsOnCards": false,
+      "tasksCacheFilePath": "",
+      "notificationService": "none",
+      "actions": [
+        {
+          "enabled": true,
+          "trigger": "Complete",
+          "type": "move",
+          "targetColumn": "Completed"
+        }
+      ],
+      "hiddenTaskProperties": [],
+      "autoAddUniqueID": false,
+      "uniqueIdCounter": 3,
+      "experimentalFeatures": false,
+      "safeGuardFeature": true,
+      "lastViewHistory": {
+        "viewedType": "kanban",
+        "boardIndex": 0,
+        "settingTab": 0,
+        "taskId": ""
+      },
+      "boundTaskCompletionToChildTasks": false,
+      "mapView": {
+        "background": "none",
+        "mapOrientation": "hor",
+        "optimizedRender": false,
+        "arrowDirection": "c2p",
+        "animatedEdges": true,
+        "scrollAction": "zoom",
+        "showMinimap": true,
+        "renderVisibleNodes": false,
+        "edgeType": "default"
+      },
+      "searchQuery": ""
+    }
+  }
+}

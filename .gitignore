@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Obsidian workspace state (changes on every open, causes merge conflicts)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian plugin binaries (compiled JS, not source)
+.obsidian/plugins/*/main.js
+
+# Cache and temp files
+.obsidian/cache
+.obsidian/.trash/
+
+# Local, per-machine assistant settings
+.claude/settings.local.json
+
+# Binary and media files in inbox (RTF packages, images)
+00-Inbox/*.rtfd/
+00-Inbox/*.rtf
+
+# Attachments (screenshots, PDFs) stay local
+Attachments/
+
+# OS-generated files
+Thumbs.db
+ehthumbs.db

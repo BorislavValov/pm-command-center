@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".codex/hooks/stop-slop-enforcer.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
