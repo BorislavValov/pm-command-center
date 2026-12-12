@@ -22,7 +22,7 @@
 set -euo pipefail
 
 PLUGIN_NAME="pm-command-center"
-PLUGIN_VERSION="0.1.0"
+PLUGIN_VERSION="1.0.0"
 PLUGIN_DESCRIPTION="PM Command Center: slash commands for project managers (daily briefing, inbox processing, message drafting, end of day, weekly summary) for an Obsidian vault."
 # Name of the manual inside the scaffold. A CLAUDE.md inside a plugin is not loaded and
 # triggers a validate warning, so the scaffold copy is renamed and /pm-command-center:setup renames it back.
