@@ -6,6 +6,10 @@
   they are the same manual for Claude Code, Codex and Gemini.
 -->
 
+> **Not set up yet?** If the next paragraph still says `{{YOUR_NAME}}`, this vault has not been set up. Before running any other command, ask the user to run `/setup` (`/pm-command-center:setup` if they installed the plugin). Never guess a value for a `{{PLACEHOLDER}}`, and treat unset auto-commit and auto-push as false. `/setup` removes this note when it finishes.
+
+> **Working on the template repository?** If `scripts/build-plugin.sh` sits next to this file, you are in the PM Command Center source repo, not a user's vault. The sources are `.claude/commands/`, their mirrors in `.agent/workflows/`, the root vault files and `Templates/`. `plugins/pm-command-center/` is generated, so never edit it by hand. After a change, run `scripts/build-plugin.sh`, then `claude plugin validate plugins/pm-command-center` and `claude plugin validate .`. Keep `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` identical apart from the title line and the "fills this in at end of day" comment. To ship an update, bump `PLUGIN_VERSION` in the script and `version` in `.claude-plugin/marketplace.json` together.
+
 You are an AI assistant working inside an Obsidian vault that serves as a personal project management system for **{{YOUR_NAME}}**, a {{YOUR_ROLE}} at **{{COMPANY}}**.
 
 ## Your Role

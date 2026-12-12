@@ -4,6 +4,8 @@ description: "Show what I should focus on today based on vault context. Do NOT c
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/today.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Show what I should focus on today based on vault context. Do NOT create or modify any files, except tagging `#focus` after I pick items.
 
 ## Instructions

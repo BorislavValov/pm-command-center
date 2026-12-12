@@ -4,6 +4,8 @@ description: "Create or update today's daily note."
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/daily-note.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Create or update today's daily note.
 
 ## Instructions

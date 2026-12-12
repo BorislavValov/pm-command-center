@@ -4,6 +4,8 @@ description: "Process raw content from inbox (emails, meeting notes, decisions) 
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/process-inbox.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Process raw content from inbox (emails, meeting notes, decisions) into structured vault notes.
 
 ## Instructions

@@ -4,6 +4,8 @@ description: "First-run setup: interview the user and fill in the vault manuals,
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/setup.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 First-run setup: interview the user and fill in the vault manuals, dashboard, first project notes and people notes.
 
 Run this once after cloning. It is safe to re-run later to add projects or people: it appends and never deletes existing notes.
@@ -69,7 +71,7 @@ Apply the same edits to `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`. They must stay
 3. **Key Stakeholders table**: remove the example rows. Add one row per stakeholder.
 4. **Communication Rules**: replace the `*(example, adjust)*` rules 2 and 3 with one rule per stakeholder who has a distinctive style (e.g. "**For Sam (CTO)**: formal, concise, lead with the ask"). Keep rules 1 and 4 to 8.
 5. **What You Don't Have Access To**: replace the example line with the tools the user named, or remove the example if none.
-6. Remove the `FILL IN` HTML comments you have completed. Replace the top `SETUP` comment with `<!-- Keep CLAUDE.md, AGENTS.md and GEMINI.md in sync. /pm-command-center:setup can be re-run to add projects or people. -->`.
+6. Remove the `FILL IN` HTML comments you have completed. Delete the quoted "Not set up yet?" note at the top. Replace the top `SETUP` comment with `<!-- Keep CLAUDE.md, AGENTS.md and GEMINI.md in sync. /pm-command-center:setup can be re-run to add projects or people. -->`.
 
 ### Phase 3: Templates, dashboard and style guide
 

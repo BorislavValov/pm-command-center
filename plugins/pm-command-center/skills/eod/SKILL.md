@@ -4,6 +4,8 @@ description: "End of day wrap-up: summarize the day, update project files, and c
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/eod.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 End of day wrap-up: summarize the day, update project files, and create tomorrow's note.
 
 ## Instructions

@@ -6,6 +6,8 @@
   they are the same manual for Claude Code, Codex and Gemini.
 -->
 
+> **Not set up yet?** If the next paragraph still says `{{YOUR_NAME}}`, this vault has not been set up. Before running any other command, ask the user to run `/setup` (`/pm-command-center:setup` if they installed the plugin). Never guess a value for a `{{PLACEHOLDER}}`, and treat unset auto-commit and auto-push as false. `/setup` removes this note when it finishes.
+
 You are an AI assistant working inside an Obsidian vault that serves as a personal project management system for **{{YOUR_NAME}}**, a {{YOUR_ROLE}} at **{{COMPANY}}**.
 
 ## Your Role

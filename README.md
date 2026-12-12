@@ -61,6 +61,15 @@ Your dashboard and daily notes update on their own because they are live queries
 
 Codex and Gemini work with the same vault through `AGENTS.md`, `GEMINI.md`, `.codex/` and `.agent/workflows/`. Claude Code is the primary and most tested path.
 
+## Two ways to install
+
+Pick one:
+
+- **Clone the template** ([Quick start](#quick-start-clone-the-template)) for everything: all ten commands, the Stop hook that enforces the stop-slop pass, and `/triage-email`. This is the most tested path.
+- **Install the plugin** ([below](#install-as-a-plugin)) for the nine local commands without the hook or `/triage-email`. It sets up any folder as a vault, and Claude Code installs its updates.
+
+Don't use both in the same folder: you would get every command twice (`/today` and `/pm-command-center:today`).
+
 ## Install as a plugin
 
 If you would rather not copy the repo, install the commands as a Claude Code plugin named `pm-command-center`. The plugin is a smaller, local-only version: it has every command except `/triage-email`, and no Stop hook (`/draft-message` still runs its cleanup pass, but nothing enforces it). Clone the template if you want those two.
@@ -85,10 +94,6 @@ The table further down and the "A day with it" example use the short names. Add 
 
 Requirements for the plugin: Obsidian with Dataview and Tasks, and `git` only if you want auto-commit. It needs no `jq`, bash or Claude in Chrome.
 
-**Choose one: clone the template or install the plugin, not both.** In the same folder you would get every command twice (`/today` and `/pm-command-center:today`).
-
-For maintainers: the files in `.claude/commands/`, `Templates/`, `scripts/plugin-README.md` and the root vault files are the source of truth. `plugins/pm-command-center/` is generated from them by `scripts/build-plugin.sh`. Edit the sources, run the script, and commit the result. Users only receive updates when `version` changes, so bump `PLUGIN_VERSION` in the script and `version` in `.claude-plugin/marketplace.json` together. Check the result with `claude plugin validate plugins/pm-command-center` and `claude plugin validate .`.
-
 ## Quick start (clone the template)
 
 1. Clone the repo, or use it as a GitHub template:
@@ -97,9 +102,9 @@ For maintainers: the files in `.claude/commands/`, `Templates/`, `scripts/plugin
    ```
 2. In Obsidian, choose **Open folder as vault** and pick the folder.
 3. Settings, Community plugins: turn off Restricted mode, then use **Browse** to install and enable **Dataview**, **Tasks** and optionally **Task Board**. The repo ships only their settings files, not the plugin code, so Obsidian may list them as failing to load until you install them. Installing keeps the settings.
-4. In a terminal in the vault folder, run `claude`, then `/setup`. It asks about you, your projects, your stakeholders (tone and language), your webmail URL, and whether to auto-commit and push. Then it fills in the manuals, the Dashboard, and creates your first project and people notes.
+4. In a terminal in the vault folder, run `claude`, then `/setup`. It asks about you, your projects, your stakeholders (tone and language), your webmail URL, and whether to auto-commit and push. Then it fills in the manuals, the Dashboard, and creates your first project and people notes. Last, it offers to delete the files that belong to this repo rather than your vault (`README.md`, `LICENSE`, `plugins/`, `scripts/`, `.github/`, `.claude-plugin/`).
 5. Optional: install the stop-slop skill (see below).
-6. If you want history, `git init` the vault and point it at a **private** remote. Your notes will contain real names and work details.
+6. If you want history, give the vault its own repository with a **private** remote. Your notes will contain real names and work details. A clone still carries this repo's history and its `origin` points here, so run `rm -rf .git && git init` first. A repo created with **Use this template** starts with fresh history; set it to Private when you create it.
 
 ## Commands
 
@@ -159,6 +164,10 @@ The Codex copy in `.codex/` uses the same script. It looks for Claude Code trans
 - **New commands:** add a markdown file to `.claude/commands/` (and `.agent/workflows/` for Gemini). Prep commands like `standup-prep` are a good pattern to copy: read-only, chat output, sources linked.
 - **Task Board columns and tag colors:** `.obsidian/plugins/task-board/data.json`, or the plugin's settings screen.
 - **Clean copy:** the `clean-copy` CSS snippet keeps theme colors out of text you copy from Reading view into email.
+
+## For maintainers
+
+The files in `.claude/commands/` (mirrored in `.agent/workflows/`), `Templates/`, `scripts/plugin-README.md` and the root vault files are the source of truth. `plugins/pm-command-center/` is generated from them by `scripts/build-plugin.sh`. Edit the sources, run the script, and commit the result. Users only receive updates when `version` changes, so bump `PLUGIN_VERSION` in the script and `version` in `.claude-plugin/marketplace.json` together. Check the result with `claude plugin validate plugins/pm-command-center` and `claude plugin validate .`. The same notes sit at the top of `CLAUDE.md` for AI agents working in this repo.
 
 ## Credits
 
