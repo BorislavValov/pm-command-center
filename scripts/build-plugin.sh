@@ -22,7 +22,7 @@
 set -euo pipefail
 
 PLUGIN_NAME="pm-command-center"
-PLUGIN_VERSION="1.0.0"
+PLUGIN_VERSION="1.0.1"
 PLUGIN_DESCRIPTION="PM Command Center: slash commands for project managers (daily briefing, inbox processing, message drafting, end of day, weekly summary) for an Obsidian vault."
 # Name of the manual inside the scaffold. A CLAUDE.md inside a plugin is not loaded and
 # triggers a validate warning, so the scaffold copy is renamed and /pm-command-center:setup renames it back.
@@ -113,7 +113,7 @@ This skill ships inside a plugin, so the project you are in may not be a PM Comm
 
 1. The vault counts as present when \`CLAUDE.md\` and the folders \`00-Inbox\` to \`06-Weekly\` and \`Templates\` all exist in the current project directory. If they do, skip to Phase 1.
 2. Otherwise tell the user what you are about to copy and into which directory, then copy everything from \`\${CLAUDE_PLUGIN_ROOT}/vault-scaffold/\` into the current project directory, preserving the folder structure (include hidden files such as \`.gitkeep\`).
-3. Rename \`$SCAFFOLD_CLAUDE\` to \`CLAUDE.md\` as you copy it (a plugin cannot ship a file called \`CLAUDE.md\`).
+3. Drop the \`.template\` part of three names as you copy them: \`$SCAFFOLD_CLAUDE\` becomes \`CLAUDE.md\`, \`AGENTS.template.md\` becomes \`AGENTS.md\` and \`GEMINI.template.md\` becomes \`GEMINI.md\`. The plugin directory does not accept assistant instruction files under their real names.
 4. Never overwrite an existing file silently. For each file that already exists, ask the user whether to keep theirs, replace it, or skip it, and keep theirs by default. Existing folders are merged, not replaced.
 5. Say what you copied and what you skipped, then continue with Phase 1.
 
@@ -152,8 +152,8 @@ done
 # --- Vault scaffold -----------------------------------------------------------
 SC="$OUT/vault-scaffold"
 strip_manual < CLAUDE.md > "$SC/$SCAFFOLD_CLAUDE"
-for f in AGENTS.md GEMINI.md; do
-  strip_manual < "$f" > "$SC/$f"
+for f in AGENTS GEMINI; do
+  strip_manual < "$f.md" > "$SC/$f.template.md"
 done
 for f in Dashboard.md Goals.md Writing-Style.md; do
   cp "$f" "$SC/$f"
