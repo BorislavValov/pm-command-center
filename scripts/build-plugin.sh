@@ -22,7 +22,7 @@
 set -euo pipefail
 
 PLUGIN_NAME="pm-command-center"
-PLUGIN_VERSION="1.0.2"
+PLUGIN_VERSION="1.0.3"
 PLUGIN_DESCRIPTION="Slash commands for project managers who keep their work in an Obsidian vault: a morning briefing, inbox processing, message drafting in each stakeholder's tone, end of day and weekly summaries."
 # Name of the manual inside the scaffold. A CLAUDE.md inside a plugin is not loaded and
 # triggers a validate warning, so the scaffold copy is renamed and /pm-command-center:setup renames it back.
@@ -57,8 +57,6 @@ cat > "$OUT/.claude-plugin/plugin.json" <<EOF
   "author": { "name": "Borislav Valov" },
   "homepage": "https://github.com/BorislavValov/pm-command-center",
   "repository": "https://github.com/BorislavValov/pm-command-center",
-  "supportUrl": "https://github.com/BorislavValov/pm-command-center/issues",
-  "privacyPolicyUrl": "https://github.com/BorislavValov/pm-command-center/blob/main/plugins/pm-command-center/README.md#what-this-plugin-runs-reads-and-sends",
   "license": "MIT",
   "keywords": ["project-management", "obsidian", "productivity", "meeting-notes", "task-management"]
 }

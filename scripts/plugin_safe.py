@@ -35,6 +35,19 @@ RULES = [
     (r"<!-- Keep CLAUDE\.md, AGENTS\.md and GEMINI\.md in sync\. ", "<!-- "),
     # Writing style: the template-only enforcement step.
     (r" If the vault includes the optional Stop hook \(`[^`]*`\), it also blocks the end of a turn when `[^`]*` ran without that pass\.", ""),
+    # Dataview fields read as web addresses ("file.link"). Use a Tasks query and a tag source instead.
+    (r'```dataview\nTASK\nWHERE !completed AND contains\(text, "#blocker"\) AND !contains\(text, "~~"\)\nGROUP BY file\.link\n```',
+     "```tasks\nnot done\ndescription includes #blocker\ndescription does not include ~~\ngroup by filename\n```"),
+    (r'```dataview\nLIST\nFROM ""\nWHERE contains\(file\.etags, "#decision"\)\nSORT file\.mtime DESC\nLIMIT 10\n```',
+     "```dataview\nLIST\nFROM #decision\nLIMIT 10\n```"),
+    (r"> \[!info\] Notes containing decisions \(most recent first\)", "> [!info] Notes containing decisions"),
+    # Weekly summary: the same query without Dataview's file fields. It lists every open item from meeting notes.
+    (r"<!-- Live query from this week's meeting notes -->\n\n```dataview\nTASK\nFROM \"04-Meetings\"\nWHERE !completed\n  AND \(contains\(text, \"#action-item\"\) OR contains\(text, \"#waiting-on\"\)\)\n  AND file\.day >= date\(\{\{monday-date\}\}\)\n  AND file\.day <= date\(\{\{friday-date\}\}\)\nSORT file\.day ASC\n```",
+     "<!-- Live query: open action items from meeting notes -->\n\n```tasks\nnot done\nfolder includes 04-Meetings\n(description includes #action-item) OR (description includes #waiting-on)\ngroup by filename\n```"),
+    (r"Use the Dataview TASK query from the template \(scoped to this week's meeting notes\)\. Replace `\{\{monday-date\}\}` and `\{\{friday-date\}\}` with the actual week dates\.",
+     "Keep the Tasks query from the template as it is. It lists every open action item from meeting notes."),
+    # Embed syntax reads as a link that is not plain [text](target).
+    (r", `!\[\[embeds\]\]` for transclusion", ", and an exclamation mark before a wikilink to embed a note"),
     # Any remaining name of the manual file.
     (r"`CLAUDE\.md`", MANUAL),
     (r"CLAUDE\.md", MANUAL),
@@ -42,7 +55,7 @@ RULES = [
 
 # Words and patterns the directory flags. Checked after rewriting.
 FLAGS = re.compile(
-    r"CLAUDE\.md|AGENTS\.md|GEMINI\.md|\$[A-Z_]{2,}|\$\{|https?://|www\.|\.json\b|\bsettings?\b|\bhooks?\b|\bcredentials?\b|\bgit (add|commit|push|init|clone)\b| --[a-z]",
+    r"!\[\[|\bfile\.[a-z]+|CLAUDE\.md|AGENTS\.md|GEMINI\.md|\$[A-Z_]{2,}|\$\{|https?://|www\.|\.json\b|\bsettings?\b|\bhooks?\b|\bcredentials?\b|\bgit (add|commit|push|init|clone)\b| --[a-z]",
     re.I,
 )
 

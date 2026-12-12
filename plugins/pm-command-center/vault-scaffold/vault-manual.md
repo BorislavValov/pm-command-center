@@ -37,7 +37,7 @@ your-vault/
 
 ## File Conventions
 
-- Use Obsidian-flavored markdown: `[[wikilinks]]` for internal links, `![[embeds]]` for transclusion
+- Use Obsidian-flavored markdown: `[[wikilinks]]` for internal links, and an exclamation mark before a wikilink to embed a note
 - Every note starts with YAML frontmatter:
   ```yaml
   ---

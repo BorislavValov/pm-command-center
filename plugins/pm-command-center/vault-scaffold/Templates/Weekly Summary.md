@@ -13,16 +13,13 @@ Key accomplishments this week.
 - What happened, decisions made, progress
 
 ## Action Items (Open)
-<!-- Live query from this week's meeting notes -->
+<!-- Live query: open action items from meeting notes -->
 
-```dataview
-TASK
-FROM "04-Meetings"
-WHERE !completed
-  AND (contains(text, "#action-item") OR contains(text, "#waiting-on"))
-  AND file.day >= date({{monday-date}})
-  AND file.day <= date({{friday-date}})
-SORT file.day ASC
+```tasks
+not done
+folder includes 04-Meetings
+(description includes #action-item) OR (description includes #waiting-on)
+group by filename
 ```
 
 ## Blockers & Risks

@@ -85,20 +85,19 @@ sort by due
 
 > [!warning] Active blockers across the vault
 
-```dataview
-TASK
-WHERE !completed AND contains(text, "#blocker") AND !contains(text, "~~")
-GROUP BY file.link
+```tasks
+not done
+description includes #blocker
+description does not include ~~
+group by filename
 ```
 
 ## Recent Decisions
 
-> [!info] Notes containing decisions (most recent first)
+> [!info] Notes containing decisions
 
 ```dataview
 LIST
-FROM ""
-WHERE contains(file.etags, "#decision")
-SORT file.mtime DESC
+FROM #decision
 LIMIT 10
 ```

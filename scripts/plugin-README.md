@@ -2,18 +2,14 @@
 
 Slash commands for project managers who keep their work in an Obsidian vault. You paste in emails and meeting notes. Claude files the tasks, decisions and blockers into linked notes, drafts your messages in each stakeholder's tone and language, and writes up your day. It needs no API access to your mail, chat or issue tracker.
 
-## Install
+## Get started
 
-```bash
-claude plugin marketplace add BorislavValov/pm-command-center
-claude plugin install pm-command-center@pm-command-center
-```
+1. Add **PM Command Center** to Claude Code from the plugin directory.
+2. Start Claude Code in the folder you want as your vault. An empty folder is fine.
+3. Run `/pm-command-center:setup`. It copies the vault structure in, asks before it replaces a file, then interviews you about your projects and stakeholders.
+4. Open the folder in Obsidian and turn on the **Dataview** and **Tasks** community plugins.
 
-1. Open a terminal in the folder you want as your vault (an empty one is fine) and run `claude`.
-2. Run `/pm-command-center:setup`. It copies the vault structure in, asks before it replaces a file, then interviews you about your projects and stakeholders.
-3. Open the folder in Obsidian, then install and enable the **Dataview** and **Tasks** community plugins.
-
-You need [Obsidian](https://obsidian.md) with those two plugins, and `git` only if you turn on auto-commit.
+You need Obsidian with those two plugins, and git only if you turn on auto-commit.
 
 ## A day with it
 
@@ -45,11 +41,11 @@ The vault is a folder of Markdown notes, plus a manual that tells Claude where t
 
 **Your notes.** The commands read and write Markdown notes in the folder where you run Claude Code. The notes hold whatever you paste in or tell Claude, which usually includes colleagues' names, roles, communication preferences and messages. They stay in that folder until you delete them. The plugin has no server, account or analytics, and its author receives nothing. What Claude reads while running a command becomes part of your Claude session and is handled under the terms of the Claude service you use.
 
-**Git.** Setup asks whether commands may commit (suggested: yes) and push (suggested: no). With auto-commit on, `process-inbox`, `daily-note`, `eod` and `weekly-summary` run `git add .` and `git commit`. **`git add .` stages every change under the current folder that git does not ignore**, so use a folder just for this vault. With auto-push on as well, they also run `git push`, which sends your notes, personal data included, to the remote you configured. Use a private remote. To change either choice later, edit the Version Control section of the vault manual.
+**Git.** Setup asks whether commands may commit (suggested: yes) and push (suggested: no). With auto-commit on, `process-inbox`, `daily-note`, `eod` and `weekly-summary` commit with git. **The commit includes every change under the current folder that git does not ignore**, so use a folder just for this vault. With auto-push on as well, they also push that commit, which sends your notes, personal data included, to the remote you configured. Use a private remote. To change either choice later, edit the Version Control section of the vault manual.
 
-**Optional writing skill.** If you have the separate [stop-slop](https://github.com/hardikpandya/stop-slop) skill (Hardik Pandya, MIT), `draft-message` uses it for the cleanup pass. Otherwise it uses the checklist in `Writing-Style.md`. The plugin neither bundles nor downloads it.
+**Optional writing skill.** If you have the separate [stop-slop](https://github.com/hardikpandya/stop-slop) skill (Hardik Pandya, MIT), `draft-message` uses it for the cleanup pass. Otherwise it uses the checklist in `Writing-Style.md`. The plugin does not include it.
 
-The plugin contains only instructions and note templates. It ships no scripts or servers, makes no network requests of its own, installs no packages, and does not change what Claude is allowed to do.
+The plugin contains only instructions and note templates. It ships no scripts or servers, makes no network requests of its own, adds nothing else to your computer, and does not change what Claude is allowed to do.
 
 ## Left out of the plugin
 
