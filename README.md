@@ -1,4 +1,9 @@
-# PM Command Center
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme-header-dark.png">
+    <img alt="PM Command Center" src=".github/assets/readme-header-light.png" width="100%">
+  </picture>
+</p>
 
 An Obsidian vault template for project managers, driven by Claude Code slash commands. You paste in emails and meeting notes, and the assistant files tasks, decisions and blockers into linked notes, drafts your messages in each stakeholder's preferred tone and language, and wraps up your day.
 
