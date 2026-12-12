@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-An Obsidian vault for project managers, run by Claude Code slash commands. You paste in emails and meeting notes. Claude files the tasks, decisions and blockers into linked notes, drafts your messages in each stakeholder's tone and language, and writes up your day.
+An Obsidian vault for project managers, run by Claude Code slash commands. You paste in emails and meeting notes. Claude files the tasks, decisions and blockers into linked notes, drafts your messages in each stakeholder's tone and language, and writes up your day. It needs no API access to your mail, chat or issue tracker.
 
 <p align="center">
   <picture>
@@ -13,8 +13,6 @@ An Obsidian vault for project managers, run by Claude Code slash commands. You p
     <img alt="A CTO asks for a yes or no. /process-inbox files the standup into tasks, /draft-message writes the answer first." src=".github/assets/demo.gif" width="100%">
   </picture>
 </p>
-
-It needs no API access to your mail, chat or issue tracker. A software project manager built it and used it daily for about 5 months across 8 projects. This repo holds the system and none of the data from that work.
 
 ## A day with it
 
