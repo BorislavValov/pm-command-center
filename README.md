@@ -7,7 +7,12 @@
 
 An Obsidian vault template for project managers, driven by Claude Code slash commands. You paste in emails and meeting notes, and the assistant files tasks, decisions and blockers into linked notes, drafts your messages in each stakeholder's preferred tone and language, and wraps up your day.
 
-<p align="center"><img alt="A CTO asks for a yes or no. /process-inbox files the standup into tasks, /draft-message writes the answer first." src=".github/assets/demo.gif" width="100%"></p>
+<p align="center">
+  <picture>
+    <source type="image/webp" srcset=".github/assets/demo.webp">
+    <img alt="A CTO asks for a yes or no. /process-inbox files the standup into tasks, /draft-message writes the answer first." src=".github/assets/demo.gif" width="100%">
+  </picture>
+</p>
 
 Built and used daily for about 5 months by a software project manager across 8 projects. This repo is the system only, with no data from that work.
 
