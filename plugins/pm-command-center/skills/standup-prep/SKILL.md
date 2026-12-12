@@ -4,6 +4,8 @@ description: "Prepare talking points for a project's daily standup. Respond in c
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/standup-prep.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Prepare talking points for a project's daily standup. Respond in chat only. Do NOT create or modify any files.
 
 Usage: `/pm-command-center:standup-prep <project name>` (for example `/pm-command-center:standup-prep Example Project`). If no project is given and only one project is active, use it. Otherwise ask which project.

@@ -4,6 +4,8 @@ description: "Prepare talking points for a meeting with a senior stakeholder (CT
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/exec-meeting-prep.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Prepare talking points for a meeting with a senior stakeholder (CTO, VP, director, your manager). Respond in chat only. Do NOT create or modify any files.
 
 Usage: `/pm-command-center:exec-meeting-prep <person name>` (for example `/pm-command-center:exec-meeting-prep Sam Lee`). If no name is given, use the most senior person in the Key Stakeholders table in `CLAUDE.md` and say which one you picked.

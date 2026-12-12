@@ -57,7 +57,7 @@ Apply the same edits to `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`. They must stay
 3. **Key Stakeholders table**: remove the example rows. Add one row per stakeholder.
 4. **Communication Rules**: replace the `*(example, adjust)*` rules 2 and 3 with one rule per stakeholder who has a distinctive style (e.g. "**For Sam (CTO)**: formal, concise, lead with the ask"). Keep rules 1 and 4 to 8.
 5. **What You Don't Have Access To**: replace the example line with the tools the user named, or remove the example if none.
-6. Remove the `FILL IN` HTML comments you have completed. Replace the top `SETUP` comment with `<!-- Keep CLAUDE.md, AGENTS.md and GEMINI.md in sync. /setup can be re-run to add projects or people. -->`.
+6. Remove the `FILL IN` HTML comments you have completed. Delete the two quoted notes at the top ("Not set up yet?" and "Working on the template repository?"). Replace the top `SETUP` comment with `<!-- Keep CLAUDE.md, AGENTS.md and GEMINI.md in sync. /setup can be re-run to add projects or people. -->`.
 
 ### Phase 3: Templates, dashboard and style guide
 
@@ -90,7 +90,16 @@ Apply the same edits to `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`. They must stay
    - Skip any people file that already exists and say so
 3. Create today's daily note from `Templates/Daily Note.md` if it does not exist, with one log entry: `### HH:MM - Vault setup` listing the projects and people created.
 
-### Phase 5: Wrap up
+### Phase 5: Tidy a cloned vault
+
+Skip this phase if `plugins/pm-command-center/` does not exist next to `CLAUDE.md`.
+
+The folder was cloned from the template repository, so it still holds files that belong to the repo, not the vault: `README.md`, `LICENSE`, `plugins/`, `scripts/`, `.github/` and `.claude-plugin/`. They clutter Obsidian's file list, and `plugins/pm-command-center/vault-scaffold/Goals.md` is a second copy of the example goals, so they show up twice on the Dashboard.
+
+1. List those files and folders and ask whether to delete them. Delete them only on a yes. If the user keeps them, mention the duplicate goals once.
+2. If `.git` exists and `git remote get-url origin` points at `BorislavValov/pm-command-center`, tell the user the vault still carries the template's history and remote, so a push would go there. Suggest `rm -rf .git && git init` and a private remote of their own. Do not run it yourself.
+
+### Phase 6: Wrap up
 
 1. Report what was written: files changed, notes created, placeholders left unfilled.
 2. Remind the user about optional pieces:

@@ -4,6 +4,8 @@ description: "Generate the weekly summary from daily notes, meeting notes, and p
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/weekly-summary.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Generate the weekly summary from daily notes, meeting notes, and project updates.
 
 ## Instructions

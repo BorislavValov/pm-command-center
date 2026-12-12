@@ -68,16 +68,24 @@ cp scripts/plugin-icon.png "$OUT/.claude-plugin/icon.png"
 
 # --- Plugin-only edits --------------------------------------------------------
 # Drop triage-email mentions from the manuals: the auto-commit list and the Email Triage section.
+# Also drop the maintainer note ("Working on the template repository?") and the blank line after it.
 strip_manual() {
   sed -e 's#`/triage-email`, ##' | awk '
+    /^> \*\*Working on the template repository\?\*\*/ { gap=1; next }
+    gap && /^$/ { gap=0; next }
+    { gap=0 }
     /^## Email Triage/ { skip=1; next }
     skip && /^## / { skip=0 }
     !skip { print }
   '
 }
-# Drop the email question and the MAIL_URL step from the setup interview.
+# Drop the email question and the MAIL_URL step from the setup interview, and the
+# clone-only "Tidy a cloned vault" phase (the scaffold has no repo files to tidy).
 strip_setup() {
-  awk '
+  sed -e 's#the two quoted notes at the top ("Not set up yet?" and "Working on the template repository?")#the quoted "Not set up yet?" note at the top#' | awk '
+    /^### Phase 5: Tidy a cloned vault/ { tidy=1; next }
+    tidy && /^### Phase 6: Wrap up/ { tidy=0; print "### Phase 5: Wrap up"; next }
+    tidy { next }
     /^5\. \*\*Email triage\*\*/ { skip=1; next }
     skip && /^6\. \*\*Version control\*\*/ { skip=0; sub(/^6\./, "5.") }
     skip { next }
@@ -125,6 +133,8 @@ for name in "${NAMES[@]}"; do
     echo "description: \"$desc\""
     echo "disable-model-invocation: true"
     echo "---"
+    echo
+    echo "<!-- Generated from .claude/commands/$name.md by scripts/build-plugin.sh. Edit that file, not this one. -->"
     echo
     if [ "$name" = "setup" ]; then
       # Keep the first line (summary) and the intro paragraph, then insert Phase 0

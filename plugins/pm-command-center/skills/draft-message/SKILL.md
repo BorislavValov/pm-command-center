@@ -4,6 +4,8 @@ description: "Draft an email or chat message following stakeholder-specific comm
 disable-model-invocation: true
 ---
 
+<!-- Generated from .claude/commands/draft-message.md by scripts/build-plugin.sh. Edit that file, not this one. -->
+
 Draft an email or chat message following stakeholder-specific communication rules.
 
 ## Instructions
