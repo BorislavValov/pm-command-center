@@ -1,10 +1,13 @@
 {
   "name": "pm-command-center",
+  "displayName": "PM Command Center",
   "version": "1.0.1",
-  "description": "PM Command Center: slash commands for project managers (daily briefing, inbox processing, message drafting, end of day, weekly summary) for an Obsidian vault.",
+  "description": "Slash commands for project managers who keep their work in an Obsidian vault: a morning briefing, inbox processing, message drafting in each stakeholder's tone, end of day and weekly summaries.",
   "author": { "name": "Borislav Valov" },
   "homepage": "https://github.com/BorislavValov/pm-command-center",
   "repository": "https://github.com/BorislavValov/pm-command-center",
+  "supportUrl": "https://github.com/BorislavValov/pm-command-center/issues",
+  "privacyPolicyUrl": "https://github.com/BorislavValov/pm-command-center/blob/main/plugins/pm-command-center/README.md#what-this-plugin-runs-reads-and-sends",
   "license": "MIT",
-  "keywords": ["project-management", "obsidian", "productivity"]
+  "keywords": ["project-management", "obsidian", "productivity", "meeting-notes", "task-management"]
 }
