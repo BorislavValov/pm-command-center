@@ -14,13 +14,13 @@ Run this once after cloning. It is safe to re-run later to add projects or peopl
 
 This skill ships inside a plugin, so the project you are in may not be a PM Command Center vault yet. Check first, then continue with Phase 1.
 
-1. The vault counts as present when `CLAUDE.md` and the folders `00-Inbox` to `06-Weekly` and `Templates` all exist in the current project directory. If they do, skip to Phase 1.
-2. Otherwise tell the user what you are about to copy and into which directory, then copy everything from `${CLAUDE_PLUGIN_ROOT}/vault-scaffold/` into the current project directory, preserving the folder structure (include hidden files such as `.gitkeep`).
-3. Drop the `.template` part of three names as you copy them: `CLAUDE.template.md` becomes `CLAUDE.md`, `AGENTS.template.md` becomes `AGENTS.md` and `GEMINI.template.md` becomes `GEMINI.md`. The plugin directory does not accept assistant instruction files under their real names.
+1. The vault counts as present when the vault manual (the project instructions file that Claude Code loads from the current project directory) and the folders `00-Inbox` to `06-Weekly` and `Templates` all exist there. If they do, skip to Phase 1.
+2. Otherwise tell the user what you are about to copy and into which directory, then copy everything from the `vault-scaffold` folder of this plugin (two levels above this skill's base directory) into the current project directory, preserving the folder structure (include hidden files such as `.gitkeep`).
+3. Save `vault-manual.md` in the project directory under the file name that Claude Code loads project instructions from, so it becomes the vault manual. Do not keep a copy under its scaffold name.
 4. Never overwrite an existing file silently. For each file that already exists, ask the user whether to keep theirs, replace it, or skip it, and keep theirs by default. Existing folders are merged, not replaced.
 5. Say what you copied and what you skipped, then continue with Phase 1.
 
-Note for the rest of this skill: the commands are installed as a plugin, so they are invoked as `/pm-command-center:<name>` (for example `/pm-command-center:today`). The `.claude/commands/` folder from the clonable template does not exist here, and nothing needs to be added to `.claude/settings.json`. The plugin registers no hooks.
+Note for the rest of this skill: the commands are installed as a plugin, so they are invoked as `/pm-command-center:<name>` (for example `/pm-command-center:today`). The commands folder of the clonable template does not exist here, and nothing else needs to be installed.
 
 ## Instructions
 
@@ -58,7 +58,7 @@ Before writing anything, show a short summary of the answers and ask for a yes t
 
 ### Phase 2: Fill in the manuals
 
-Apply the same edits to `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`. They must stay identical apart from the title line and the "fills this in at end of day" comment.
+Make these edits in the vault manual.
 
 1. Replace placeholders:
    - `{{YOUR_NAME}}` with the full name
@@ -71,7 +71,7 @@ Apply the same edits to `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`. They must stay
 3. **Key Stakeholders table**: remove the example rows. Add one row per stakeholder.
 4. **Communication Rules**: replace the `*(example, adjust)*` rules 2 and 3 with one rule per stakeholder who has a distinctive style (e.g. "**For Sam (CTO)**: formal, concise, lead with the ask"). Keep rules 1 and 4 to 8.
 5. **What You Don't Have Access To**: replace the example line with the tools the user named, or remove the example if none.
-6. Remove the `FILL IN` HTML comments you have completed. Delete the quoted "Not set up yet?" note at the top. Replace the top `SETUP` comment with `<!-- Keep CLAUDE.md, AGENTS.md and GEMINI.md in sync. /pm-command-center:setup can be re-run to add projects or people. -->`.
+6. Remove the `FILL IN` HTML comments you have completed. Delete the quoted "Not set up yet?" note at the top. Replace the top `SETUP` comment with `<!-- /pm-command-center:setup can be re-run to add projects or people. -->`.
 
 ### Phase 3: Templates, dashboard and style guide
 
@@ -110,8 +110,7 @@ Apply the same edits to `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`. They must stay
 2. Remind the user about optional pieces:
    - Install the Dataview, Tasks and (optional) Task Board community plugins in Obsidian if they have not yet
    - Install the `stop-slop` skill for the anti-AI-slop pass on drafts (see README)
-   - If auto-commit is on and the folder is not a git repository, run `git init` themselves
+   - If auto-commit is on and the folder is not a git repository, make the folder a git repository themselves
 3. Suggest the first real step: paste something into `/pm-command-center:process-inbox`, or run `/pm-command-center:today` tomorrow morning.
 4. Do not commit during setup. Let the user review the changes first.
 
-$ARGUMENTS

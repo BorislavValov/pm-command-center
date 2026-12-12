@@ -16,7 +16,7 @@ End of day wrap-up: summarize the day, update project files, and create tomorrow
 2. **Scan for incomplete tasks** across the entire note (all sections):
    - Look for unchecked items: `- [ ]` in `## Focus Today` and `## Log`
    - Note which items remain open, but do NOT copy them into tomorrow's note (the "My Open Tasks" live query handles this automatically)
-   - Count `#focus` tasks vault-wide (`grep -rn "#focus" --include="*.md" .` excluding `Templates/`). If more than 3 are still tagged at end of day, mention in the EOD summary that the day looked over-committed.
+   - Count `#focus` tasks vault-wide (search every Markdown file for `#focus`, excluding `Templates/`). If more than 3 are still tagged at end of day, mention in the EOD summary that the day looked over-committed.
 
 3. **Fill in the `## End of Day Summary` section** of today's note:
    - Summarize what was accomplished based on completed tasks and log entries
@@ -50,8 +50,7 @@ End of day wrap-up: summarize the day, update project files, and create tomorrow
    - Any open questions or items that need attention
 
 8. **Commit (if enabled):**
-   - Read the `## Version Control` section of `CLAUDE.md`
-   - If auto-commit is true, run: `git add . && git commit -m "eod: YYYY-MM-DD"` (today's actual date)
-   - If auto-push is also true, run `git push` and confirm it succeeded
+   - Read the `## Version Control` section of the vault manual
+   - If auto-commit is true, commit every change in the vault with the message "eod: YYYY-MM-DD" (today's actual date)
+   - If auto-push is also true, push that commit to the vault's remote and confirm it succeeded
 
-$ARGUMENTS

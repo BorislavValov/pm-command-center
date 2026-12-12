@@ -25,7 +25,7 @@ Generate the weekly summary from daily notes, meeting notes, and project updates
 
 6. Fill in each section:
    - **Highlights**: Key accomplishments across all projects
-   - **By Project**: One heading per active project (`### [[02-Projects/ProjectName]]`), using the project list in `CLAUDE.md` and the files in `02-Projects/`. Skip projects with no activity this week, or note "no change".
+   - **By Project**: One heading per active project (`### [[02-Projects/ProjectName]]`), using the project list in the vault manual and the files in `02-Projects/`. Skip projects with no activity this week, or note "no change".
    - **Action Items (Open)**: Use the Dataview TASK query from the template (scoped to this week's meeting notes). Replace `{{monday-date}}` and `{{friday-date}}` with the actual week dates.
    - **Blockers & Risks**: List active `#blocker` items
    - **Next Week Focus**: Based on open items and upcoming deadlines
@@ -35,8 +35,7 @@ Generate the weekly summary from daily notes, meeting notes, and project updates
 8. Present the draft for review before finalizing.
 
 9. **Commit (if enabled):**
-   - Read the `## Version Control` section of `CLAUDE.md`
-   - If auto-commit is true, run: `git add . && git commit -m "weekly: YYYY-Wxx"` (e.g. `weekly: 2026-W08`)
-   - If auto-push is also true, run `git push` and confirm it succeeded
+   - Read the `## Version Control` section of the vault manual
+   - If auto-commit is true, commit every change in the vault with the message "weekly: YYYY-Wxx" (e.g. `weekly: 2026-W08`)
+   - If auto-push is also true, push that commit to the vault's remote and confirm it succeeded
 
-$ARGUMENTS

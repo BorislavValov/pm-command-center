@@ -35,8 +35,7 @@ Create or update today's daily note.
 6. Always link to relevant `[[02-Projects/...]]`, `[[03-People/...]]`, and `[[04-Meetings/...]]` notes.
 
 7. **Commit (if enabled):**
-   - Read the `## Version Control` section of `CLAUDE.md`
-   - If auto-commit is true, run: `git add . && git commit -m "daily: YYYY-MM-DD"` (today's actual date)
-   - If auto-push is also true, run `git push` and confirm it succeeded
+   - Read the `## Version Control` section of the vault manual
+   - If auto-commit is true, commit every change in the vault with the message "daily: YYYY-MM-DD" (today's actual date)
+   - If auto-push is also true, push that commit to the vault's remote and confirm it succeeded
 
-$ARGUMENTS

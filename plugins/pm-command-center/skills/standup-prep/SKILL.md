@@ -19,7 +19,7 @@ Usage: `/pm-command-center:standup-prep <project name>` (for example `/pm-comman
    - Note `## Risks & Blockers` for anything unresolved
    - Check `## Log` for recent entries (last 3-5 days) to understand what's been happening
    - Check `## Open Issues` (if present) for standing items
-   - Take the standup team from the `## Team` table in the project file. If it is empty, use the "Key people" line for the project in `CLAUDE.md`.
+   - Take the standup team from the `## Team` table in the project file. If it is empty, use the "Key people" line for the project in the vault manual.
 
 3. **Read the last 2-3 standup meeting notes for this project** from `04-Meetings/` (files matching `*standup*` whose name or `project` field matches the project):
    - Identify what each team member reported last time
@@ -60,4 +60,3 @@ Usage: `/pm-command-center:standup-prep <project name>` (for example `/pm-comman
 
 10. **Keep the response conversational and scannable.** Use bullet points, bold labels, and `[[wikilinks]]` to reference source notes. This is a quick prep, not a report. No YAML, no file creation, no commits.
 
-$ARGUMENTS

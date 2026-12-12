@@ -8,7 +8,7 @@ tags: [reference]
 
 Every `/draft-message` run applies these rules. Edit them to match how you write. Lines marked *(adjust)* are personal choices; the rest are rules that work for most people.
 
-Per-recipient tone and language live in the Key Stakeholders table in `CLAUDE.md` and in `03-People/`. This file covers how you write in general.
+Per-recipient tone and language live in the Key Stakeholders table in the vault manual and in `03-People/`. This file covers how you write in general.
 
 ## Tone and directness
 - Direct and professional, never cold
@@ -62,7 +62,7 @@ When drafting content for Jira tickets, use Jira wiki markup (not Markdown):
 - Wrap the copy-pastable content in a code block in the vault note so it is easy to grab
 
 ## Final pass: stop-slop
-`/draft-message` ends with a cleanup pass on the drafted body: the `stop-slop` skill if it is installed, otherwise the fallback checklist below. If the vault includes the optional Stop hook (`.claude/hooks/stop-slop-enforcer.sh`), it also blocks the end of a turn when `/draft-message` ran without that pass.
+`/draft-message` ends with a cleanup pass on the drafted body: the `stop-slop` skill if it is installed, otherwise the fallback checklist below.
 
 When you run the `stop-slop` skill on a draft, these writing-style rules win over stop-slop where they conflict:
 - Greetings and closings

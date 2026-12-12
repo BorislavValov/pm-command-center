@@ -1,7 +1,7 @@
 {
   "name": "pm-command-center",
   "displayName": "PM Command Center",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Slash commands for project managers who keep their work in an Obsidian vault: a morning briefing, inbox processing, message drafting in each stakeholder's tone, end of day and weekly summaries.",
   "author": { "name": "Borislav Valov" },
   "homepage": "https://github.com/BorislavValov/pm-command-center",

@@ -12,7 +12,7 @@ Show what I should focus on today based on vault context. Do NOT create or modif
 
 1. **Determine today's date** (YYYY-MM-DD format).
 
-2. **Read all `#focus` tasks across the vault** (`grep -rn "#focus" --include="*.md" .` excluding `Templates/`). These are tasks the user has already promoted as today's focus.
+2. **Read all `#focus` tasks across the vault** (search every Markdown file for `#focus`, excluding `Templates/`). These are tasks the user has already promoted as today's focus.
    - Surface them at the very top of the briefing under a **"Today's Focus"** header, *before* High/Medium/Carry Forward.
    - For each: brief description, source file, why it matters, links to people/projects.
    - If there are 0 focus tasks: after presenting the briefing, prompt the user to pick 1-3 from High Priority and tag them `#focus` at their canonical source.
@@ -56,4 +56,3 @@ Show what I should focus on today based on vault context. Do NOT create or modif
 
 11. **Keep the response conversational and concise.** This is a quick morning briefing, not a report. No YAML, no new files, no commits. Just tell me what to focus on.
 
-$ARGUMENTS

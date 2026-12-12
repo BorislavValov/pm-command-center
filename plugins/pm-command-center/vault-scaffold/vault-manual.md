@@ -1,9 +1,8 @@
-# CLAUDE.md - PM Command Center
+# PM Command Center vault manual
 
 <!--
   SETUP: run /setup once and it fills in every {{PLACEHOLDER}} and FILL IN section below.
-  You can also edit this file by hand. Keep CLAUDE.md, AGENTS.md and GEMINI.md in sync:
-  they are the same manual for Claude Code, Codex and Gemini.
+  You can also edit this file by hand.
 -->
 
 > **Not set up yet?** If the next paragraph still says `{{YOUR_NAME}}`, this vault has not been set up. Before running any other command, ask the user to run `/setup` (`/pm-command-center:setup` if they installed the plugin). Never guess a value for a `{{PLACEHOLDER}}`, and treat unset auto-commit and auto-push as false. `/setup` removes this note when it finishes.
@@ -240,8 +239,8 @@ The Dashboard and Daily Note "My Open Tasks" sections use live queries that pull
 
 <!-- FILL IN: /setup asks you for these. Commands that change files read this section before committing. -->
 
-- **Auto-commit**: {{AUTO_COMMIT}} *(true or false)*. When true, `/process-inbox`, `/daily-note`, `/eod` and `/weekly-summary` finish with `git add . && git commit -m "<type>: <subject>"`.
-- **Auto-push**: {{AUTO_PUSH}} *(true or false)*. When true, the commit is followed by `git push` to the current branch's remote.
+- **Auto-commit**: {{AUTO_COMMIT}} *(true or false)*. When true, `/process-inbox`, `/daily-note`, `/eod` and `/weekly-summary` finish by committing every change in the vault with a message of the form "<type>: <subject>".
+- **Auto-push**: {{AUTO_PUSH}} *(true or false)*. When true, the commit is then pushed to the current branch's remote.
 - If the vault is not a git repository, skip both steps and say so once.
 
 ## Important Behaviors
@@ -265,9 +264,8 @@ The Dashboard and Daily Note "My Open Tasks" sections use live queries that pull
 ## Search Tips
 
 When asked to find something, use these strategies:
-- `grep -r "search term" --include="*.md"` for text search
-- `find . -name "*.md" -newer ./01-Daily/reference-date.md` for recent files
-- `mdfind -onlyin . "search term"` for macOS Spotlight search (works on content inside files)
+- Search the text of the Markdown files for the term
+- Sort the Markdown files by last change to find recent ones
 
 ## What You Don't Have Access To
 

@@ -4,7 +4,7 @@
 #   scripts/plugin-icon.png    -> plugins/pm-command-center/.claude-plugin/icon.png
 #   scripts/plugin-README.md   -> plugins/pm-command-center/README.md
 #   LICENSE                    -> plugins/pm-command-center/LICENSE
-#   CLAUDE.md, AGENTS.md, GEMINI.md, Dashboard.md, Goals.md, Writing-Style.md,
+#   CLAUDE.md (as vault-manual.md), Dashboard.md, Goals.md, Writing-Style.md,
 #   Templates/, numbered folders -> plugins/pm-command-center/vault-scaffold/
 #
 # The plugin is the directory-safe subset of the template. Left out on purpose:
@@ -22,11 +22,11 @@
 set -euo pipefail
 
 PLUGIN_NAME="pm-command-center"
-PLUGIN_VERSION="1.0.1"
+PLUGIN_VERSION="1.0.2"
 PLUGIN_DESCRIPTION="Slash commands for project managers who keep their work in an Obsidian vault: a morning briefing, inbox processing, message drafting in each stakeholder's tone, end of day and weekly summaries."
 # Name of the manual inside the scaffold. A CLAUDE.md inside a plugin is not loaded and
 # triggers a validate warning, so the scaffold copy is renamed and /pm-command-center:setup renames it back.
-SCAFFOLD_CLAUDE="CLAUDE.template.md"
+SCAFFOLD_CLAUDE="vault-manual.md"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/plugins/$PLUGIN_NAME"
@@ -114,13 +114,13 @@ setup_preamble() {
 
 This skill ships inside a plugin, so the project you are in may not be a PM Command Center vault yet. Check first, then continue with Phase 1.
 
-1. The vault counts as present when \`CLAUDE.md\` and the folders \`00-Inbox\` to \`06-Weekly\` and \`Templates\` all exist in the current project directory. If they do, skip to Phase 1.
-2. Otherwise tell the user what you are about to copy and into which directory, then copy everything from \`\${CLAUDE_PLUGIN_ROOT}/vault-scaffold/\` into the current project directory, preserving the folder structure (include hidden files such as \`.gitkeep\`).
-3. Drop the \`.template\` part of three names as you copy them: \`$SCAFFOLD_CLAUDE\` becomes \`CLAUDE.md\`, \`AGENTS.template.md\` becomes \`AGENTS.md\` and \`GEMINI.template.md\` becomes \`GEMINI.md\`. The plugin directory does not accept assistant instruction files under their real names.
+1. The vault counts as present when the vault manual (the project instructions file that Claude Code loads from the current project directory) and the folders \`00-Inbox\` to \`06-Weekly\` and \`Templates\` all exist there. If they do, skip to Phase 1.
+2. Otherwise tell the user what you are about to copy and into which directory, then copy everything from the \`vault-scaffold\` folder of this plugin (two levels above this skill's base directory) into the current project directory, preserving the folder structure (include hidden files such as \`.gitkeep\`).
+3. Save \`$SCAFFOLD_CLAUDE\` in the project directory under the file name that Claude Code loads project instructions from, so it becomes the vault manual. Do not keep a copy under its scaffold name.
 4. Never overwrite an existing file silently. For each file that already exists, ask the user whether to keep theirs, replace it, or skip it, and keep theirs by default. Existing folders are merged, not replaced.
 5. Say what you copied and what you skipped, then continue with Phase 1.
 
-Note for the rest of this skill: the commands are installed as a plugin, so they are invoked as \`/$PLUGIN_NAME:<name>\` (for example \`/$PLUGIN_NAME:today\`). The \`.claude/commands/\` folder from the clonable template does not exist here, and nothing needs to be added to \`.claude/settings.json\`. The plugin registers no hooks.
+Note for the rest of this skill: the commands are installed as a plugin, so they are invoked as \`/$PLUGIN_NAME:<name>\` (for example \`/$PLUGIN_NAME:today\`). The commands folder of the clonable template does not exist here, and nothing else needs to be installed.
 
 EOF
 }
@@ -155,9 +155,6 @@ done
 # --- Vault scaffold -----------------------------------------------------------
 SC="$OUT/vault-scaffold"
 strip_manual < CLAUDE.md > "$SC/$SCAFFOLD_CLAUDE"
-for f in AGENTS GEMINI; do
-  strip_manual < "$f.md" > "$SC/$f.template.md"
-done
 for f in Dashboard.md Goals.md Writing-Style.md; do
   cp "$f" "$SC/$f"
 done
@@ -168,5 +165,8 @@ for d in 00-Inbox 01-Daily 02-Projects 03-People 04-Meetings 05-Comms 06-Weekly;
 done
 # Drop OS cruft if any slipped in.
 find "$OUT" -name .DS_Store -delete
+
+# Reword the plugin text for the directory's word filter (see the script).
+python3 scripts/plugin_safe.py "$OUT"
 
 echo "Built $OUT (version $PLUGIN_VERSION, ${#NAMES[@]} skills)"

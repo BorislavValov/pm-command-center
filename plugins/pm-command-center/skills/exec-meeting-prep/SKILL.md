@@ -8,15 +8,15 @@ disable-model-invocation: true
 
 Prepare talking points for a meeting with a senior stakeholder (CTO, VP, director, your manager). Respond in chat only. Do NOT create or modify any files.
 
-Usage: `/pm-command-center:exec-meeting-prep <person name>` (for example `/pm-command-center:exec-meeting-prep Sam Lee`). If no name is given, use the most senior person in the Key Stakeholders table in `CLAUDE.md` and say which one you picked.
+Usage: `/pm-command-center:exec-meeting-prep <person name>` (for example `/pm-command-center:exec-meeting-prep Sam Lee`). If no name is given, use the most senior person in the Key Stakeholders table in the vault manual and say which one you picked.
 
 ## Instructions
 
 1. **Determine today's date** (YYYY-MM-DD format).
 
-2. **Identify the stakeholder** from the arguments. Look them up in the Key Stakeholders table in `CLAUDE.md` for role, communication style and language. Below, "the stakeholder" means this person.
+2. **Identify the stakeholder** from the arguments. Look them up in the Key Stakeholders table in the vault manual for role, communication style and language. Below, "the stakeholder" means this person.
 
-3. **Read all active project files** in `02-Projects/` (every file with `status: active`, plus the project list in `CLAUDE.md`):
+3. **Read all active project files** in `02-Projects/` (every file with `status: active`, plus the project list in the vault manual):
    - For each: note current status, recent log entries (last 5-7 days), risks, blockers, and pending decisions
 
 4. **Read the stakeholder's people file** at `03-People/<Name>.md`:
@@ -65,8 +65,7 @@ Usage: `/pm-command-center:exec-meeting-prep <person name>` (for example `/pm-co
     **Do NOT Bring Up** (optional):
     - Topics that are too granular for their level, to help the user stay focused
 
-12. **Communication style reminder**: restate the stakeholder's preferred style from `CLAUDE.md` or their people note in one line, and structure the prep so the user can mirror it in the meeting.
+12. **Communication style reminder**: restate the stakeholder's preferred style from the vault manual or their people note in one line, and structure the prep so the user can mirror it in the meeting.
 
 13. **Keep the response conversational and scannable.** Use bullet points, bold labels, and `[[wikilinks]]` to reference source notes. This is a quick prep, not a report. No YAML, no file creation, no commits.
 
-$ARGUMENTS

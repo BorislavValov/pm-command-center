@@ -9,7 +9,7 @@
       "name": "pm-command-center",
       "source": "./plugins/pm-command-center",
       "description": "PM Command Center: daily briefing, inbox processing, message drafting, end of day and weekly summary.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": { "name": "Borislav Valov" },
       "homepage": "https://github.com/BorislavValov/pm-command-center",
       "license": "MIT"

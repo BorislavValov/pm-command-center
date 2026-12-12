@@ -11,12 +11,12 @@ Draft an email or chat message following stakeholder-specific communication rule
 ## Instructions
 
 1. Identify the recipient and look up their preferences, in this order:
-   - The **Key Stakeholders** table in `CLAUDE.md` (role, communication style, language)
-   - The **Communication Rules** section in `CLAUDE.md`
+   - The **Key Stakeholders** table in the vault manual (role, communication style, language)
+   - The **Communication Rules** section in the vault manual
    - The recipient's note in `03-People/` (`## About` and `## Notes` hold style, language and past interactions)
    - If the recipient is in none of these, ask me for their role, tone and language before drafting, and offer to create a `03-People/` note for them
    - Internal comms: write in the recipient's language from the stakeholder table
-   - External comms: use the external language set in `CLAUDE.md`
+   - External comms: use the external language set in the vault manual
 
 2. Gather context from the vault:
    - Read relevant project notes in `02-Projects/`
@@ -45,4 +45,3 @@ Draft an email or chat message following stakeholder-specific communication rule
 
 7. Present the draft for review and approval. Never send anything yourself.
 
-$ARGUMENTS

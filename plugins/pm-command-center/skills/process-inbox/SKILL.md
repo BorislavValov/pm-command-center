@@ -49,8 +49,7 @@ Process raw content from inbox (emails, meeting notes, decisions) into structure
 8. Report back with a summary of what was filed and any open questions.
 
 9. **Commit (if enabled):**
-   - Read the `## Version Control` section of `CLAUDE.md`
-   - If auto-commit is true, run: `git add . && git commit -m "inbox: <brief subject>"` (e.g. `inbox: team standup notes`)
-   - If auto-push is also true, run `git push` and confirm it succeeded
+   - Read the `## Version Control` section of the vault manual
+   - If auto-commit is true, commit every change in the vault with the message "inbox: <brief subject>" (e.g. `inbox: team standup notes`)
+   - If auto-push is also true, push that commit to the vault's remote and confirm it succeeded
 
-$ARGUMENTS

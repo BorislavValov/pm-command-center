@@ -11,7 +11,7 @@ claude plugin install pm-command-center@pm-command-center
 
 1. Open a terminal in the folder you want as your vault (an empty one is fine) and run `claude`.
 2. Run `/pm-command-center:setup`. It copies the vault structure in, asks before it replaces a file, then interviews you about your projects and stakeholders.
-3. Open the folder in Obsidian. Under Settings, Community plugins, install and enable **Dataview** and **Tasks**.
+3. Open the folder in Obsidian, then install and enable the **Dataview** and **Tasks** community plugins.
 
 You need [Obsidian](https://obsidian.md) with those two plugins, and `git` only if you turn on auto-commit.
 
@@ -35,7 +35,7 @@ None of them runs unless you call it. `today`, `standup-prep` and `exec-meeting-
 
 ## How it works
 
-The vault is a folder of Markdown notes, plus a manual (`CLAUDE.md`) that tells Claude where things go.
+The vault is a folder of Markdown notes, plus a manual that tells Claude where things go.
 
 - **Filing.** You paste an email or meeting notes. Claude writes the note, pulls out the tasks, decisions and blockers, and links them to the project and the people involved.
 - **Tasks.** A task stays in the note it came from. The Dashboard and your daily note find it with live queries, so you copy nothing forward. Each morning you tag 1-3 tasks `#focus`, and `eod` clears the tag from the ones you did not finish.
@@ -45,18 +45,18 @@ The vault is a folder of Markdown notes, plus a manual (`CLAUDE.md`) that tells 
 
 **Your notes.** The commands read and write Markdown notes in the folder where you run Claude Code. The notes hold whatever you paste in or tell Claude, which usually includes colleagues' names, roles, communication preferences and messages. They stay in that folder until you delete them. The plugin has no server, account or analytics, and its author receives nothing. What Claude reads while running a command becomes part of your Claude session and is handled under the terms of the Claude service you use.
 
-**Git.** Setup asks whether commands may commit (suggested: yes) and push (suggested: no). With auto-commit on, `process-inbox`, `daily-note`, `eod` and `weekly-summary` run `git add .` and `git commit`. **`git add .` stages every change under the current folder that git does not ignore**, so use a folder just for this vault. With auto-push on as well, they also run `git push`, which sends your notes, personal data included, to the remote you configured. Use a private remote. Change either setting in the Version Control section of the vault's `CLAUDE.md`.
+**Git.** Setup asks whether commands may commit (suggested: yes) and push (suggested: no). With auto-commit on, `process-inbox`, `daily-note`, `eod` and `weekly-summary` run `git add .` and `git commit`. **`git add .` stages every change under the current folder that git does not ignore**, so use a folder just for this vault. With auto-push on as well, they also run `git push`, which sends your notes, personal data included, to the remote you configured. Use a private remote. To change either choice later, edit the Version Control section of the vault manual.
 
 **Optional writing skill.** If you have the separate [stop-slop](https://github.com/hardikpandya/stop-slop) skill (Hardik Pandya, MIT), `draft-message` uses it for the cleanup pass. Otherwise it uses the checklist in `Writing-Style.md`. The plugin neither bundles nor downloads it.
 
-The plugin includes no hooks, scripts or MCP servers, makes no network requests of its own, installs no packages, and does not change Claude's permission settings.
+The plugin contains only instructions and note templates. It ships no scripts or servers, makes no network requests of its own, installs no packages, and does not change what Claude is allowed to do.
 
 ## Left out of the plugin
 
 The [full template](https://github.com/BorislavValov/pm-command-center) has two more parts, left out here to keep the plugin simple and local:
 
 - **`triage-email`**, which reads your webmail through Claude in Chrome and files a triage note.
-- **A Stop hook** that blocks the end of a turn if `draft-message` skipped its cleanup pass. The plugin still runs that pass, but nothing enforces it.
+- **An enforcement step** that stops Claude from finishing a turn if `draft-message` skipped its cleanup pass. The plugin still runs that pass, but nothing enforces it.
 
 Want either? Clone the template instead. Pick one per folder, or you get each command twice.
 
