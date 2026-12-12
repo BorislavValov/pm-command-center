@@ -33,11 +33,11 @@ Two more: `/setup` interviews you once and fills in the vault, and `/daily-note`
 
 ## How it works
 
-- **One home per task.** A task stays in the note it came from. The Dashboard and your daily note show it through live [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) and [Dataview](https://github.com/blacksmithgu/obsidian-dataview) queries, so you copy nothing forward.
-- **`#focus` lasts one day.** You tag 1-3 tasks in the morning, and `/eod` removes the tag from the ones you did not finish.
-- **A profile per stakeholder.** A table in `CLAUDE.md` and a note per person in `03-People/` record tone, quirks and language. Your CTO gets a two-line ask, and a colleague gets a message in their own language.
-- **Drafts ready to paste.** `/draft-message` ends with [stop-slop](#stop-slop), which strips AI-sounding phrasing. In the template, a `clean-copy` snippet keeps theme colors out of text you copy from Obsidian into email.
-- **One manual, three assistants.** `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` carry the same instructions for Claude Code, Codex and Gemini. Claude Code is the most tested of the three.
+The vault is a folder of Markdown notes, plus a manual (`CLAUDE.md`) that tells Claude where things go.
+
+- **Filing.** You paste an email or meeting notes. Claude writes the note, pulls out the tasks, decisions and blockers, and links them to the project and the people involved.
+- **Tasks.** A task stays in the note it came from. The Dashboard and your daily note find it with live queries, so you copy nothing forward. Each morning you tag 1-3 tasks `#focus`, and `/eod` clears the tag from the ones you did not finish.
+- **Messages.** The vault records each stakeholder's tone and language. `/draft-message` writes to that profile and ends with [stop-slop](#stop-slop), which strips AI-sounding phrasing.
 
 ## Two ways to install
 
