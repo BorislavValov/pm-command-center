@@ -4,7 +4,7 @@ Slash commands for project managers who keep their work in an Obsidian vault. Yo
 
 ## Get started
 
-1. Add **PM Command Center** to Claude Code from the plugin directory.
+1. Add **Project Manager Command Center** to Claude Code from the plugin directory.
 2. Start Claude Code in the folder you want as your vault. An empty folder is fine.
 3. Run `/pm-command-center:setup`. It copies the vault structure in, asks before it replaces a file, then interviews you about your projects and stakeholders.
 4. Open the folder in Obsidian and turn on the **Dataview** and **Tasks** community plugins.

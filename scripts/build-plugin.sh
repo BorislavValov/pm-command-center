@@ -22,8 +22,8 @@
 set -euo pipefail
 
 PLUGIN_NAME="pm-command-center"
-PLUGIN_VERSION="1.0.3"
-PLUGIN_DESCRIPTION="Slash commands for project managers who keep their work in an Obsidian vault: a morning briefing, inbox processing, message drafting in each stakeholder's tone, end of day and weekly summaries."
+PLUGIN_VERSION="1.0.4"
+PLUGIN_DESCRIPTION="Project management slash commands for project and product managers who keep their work in an Obsidian vault: a morning briefing, inbox processing, message drafting in each stakeholder's tone, end of day and weekly summaries."
 # Name of the manual inside the scaffold. A CLAUDE.md inside a plugin is not loaded and
 # triggers a validate warning, so the scaffold copy is renamed and /pm-command-center:setup renames it back.
 SCAFFOLD_CLAUDE="vault-manual.md"
@@ -51,7 +51,7 @@ mkdir -p "$OUT/.claude-plugin" "$OUT/skills" "$OUT/vault-scaffold"
 cat > "$OUT/.claude-plugin/plugin.json" <<EOF
 {
   "name": "$PLUGIN_NAME",
-  "displayName": "PM Command Center",
+  "displayName": "Project Manager Command Center",
   "version": "$PLUGIN_VERSION",
   "description": "$PLUGIN_DESCRIPTION",
   "author": { "name": "Borislav Valov" },
